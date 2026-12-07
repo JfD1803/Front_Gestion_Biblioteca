@@ -50,10 +50,10 @@ npm test
 
 Este proyecto genera una aplicación Angular con SSR; en Render debe desplegarse como un **Web Service** (Node), no como un sitio estático.
 
-1. Confirma los cambios y súbelos a la rama del repositorio que quieras desplegar. Desde la raíz del repositorio, agrega la carpeta del frontend; si este proyecto es la raíz del repositorio, usa `git add .`:
+1. Confirma los cambios y súbelos a la rama del repositorio que quieras desplegar:
 
    ```bash
-   git add library-frontend/
+   git add .
    git commit -m "Preparar frontend para Render"
    git push origin main
    ```

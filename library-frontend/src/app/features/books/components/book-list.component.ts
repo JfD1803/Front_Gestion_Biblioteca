@@ -49,7 +49,7 @@ export class BookListComponent implements OnInit {
     this.authorsService.list().pipe(
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
-      error: (error: unknown) => this.errorMessage.set(this.message(error)),
+      error: (error: unknown) => this.errorMessage.set(apiErrorMessage(error)),
     });
   }
 
