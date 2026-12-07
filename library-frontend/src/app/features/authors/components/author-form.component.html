@@ -1,0 +1,9 @@
+<section class="feature-page form-page"><a routerLink="/authors">← Volver a autores</a><h1>{{ id ? 'Editar autor' : 'Nuevo autor' }}</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  <form class="entity-form" (ngSubmit)="submit()">
+    <label>Nombre<input name="name" [(ngModel)]="form.name" required maxlength="120"></label>
+    <label>Nacionalidad<input name="nationality" [(ngModel)]="form.nationality" required maxlength="80"></label>
+    <label>Año de nacimiento<input name="birthYear" type="number" [(ngModel)]="form.birthYear" min="0" max="3000"></label>
+    <button class="button button-primary" type="submit" [disabled]="saving">{{ saving ? 'Guardando...' : 'Guardar' }}</button>
+  </form>
+</section>

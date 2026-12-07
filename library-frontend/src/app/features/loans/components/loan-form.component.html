@@ -1,0 +1,9 @@
+<section class="feature-page form-page"><a routerLink="/loans">← Volver a préstamos</a><h1>Registrar préstamo</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  <form class="entity-form" (ngSubmit)="submit()">
+    <label>Nombre del lector<input name="userName" [(ngModel)]="form.userName" required maxlength="120"></label>
+    <label>Libro disponible<select name="bookId" [(ngModel)]="form.bookId" required><option value="" disabled>Selecciona un libro</option>@for (book of availableBooks; track book._id) { <option [value]="book._id">{{ book.title }}</option> }</select></label>
+    @if (availableBooks.length === 0) { <p class="form-hint">No hay libros disponibles para préstamo.</p> }
+    <button class="button button-primary" type="submit" [disabled]="saving || availableBooks.length === 0">{{ saving ? 'Guardando...' : 'Registrar préstamo' }}</button>
+  </form>
+</section>

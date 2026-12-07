@@ -1,0 +1,4 @@
+<section class="feature-page"><a routerLink="/authors">← Volver a autores</a><h1>Detalle del autor</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  @if (author; as item) { <article class="detail-card"><h2>{{ item.name }}</h2><p><strong>Nacionalidad:</strong> {{ item.nationality }}</p><p><strong>Año de nacimiento:</strong> {{ item.birthYear || 'No registrado' }}</p><a class="button button-primary" [routerLink]="['/authors', item._id, 'edit']">Editar</a></article> }
+</section>

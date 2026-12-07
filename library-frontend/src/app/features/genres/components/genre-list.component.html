@@ -1,0 +1,13 @@
+<section class="feature-page">
+  <header class="feature-heading"><div><p class="eyebrow">CATÁLOGO</p><h1>Géneros</h1><p>Organiza libros por género y categoría.</p></div><div class="feature-actions"><button class="button button-secondary" type="button" [disabled]="loading()" (click)="load(true)">Actualizar</button><a class="button button-primary" routerLink="/genres/new">Agregar género</a></div></header>
+  <label class="search-field">Buscar género <input type="search" [(ngModel)]="searchTerm" (ngModelChange)="search($event)" placeholder="Nombre del género"></label>
+  @if (errorMessage(); as errorText) { <p class="alert alert-error" role="alert">{{ errorText }}</p> }
+  @if (loading() && genres().length === 0) { <p class="empty-state">Cargando géneros...</p> } @else {
+    @if (loading()) { <p class="loading-note" aria-live="polite">Actualizando géneros...</p> }
+    <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Descripción</th><th>Autor</th><th>Libro</th><th>Acciones</th></tr></thead><tbody>
+      @for (genre of genres(); track genre._id) {
+        <tr><td>{{ genre.name }}</td><td>{{ genre.description }}</td><td>{{ relation(genre.authorId) }}</td><td>{{ relation(genre.bookId) }}</td><td class="row-actions"><a [routerLink]="['/genres', genre._id]">Detalle</a><a [routerLink]="['/genres', genre._id, 'edit']">Editar</a><button class="danger-action" type="button" (click)="remove(genre)">Eliminar</button></td></tr>
+      } @empty { <tr><td colspan="5">No hay géneros para mostrar.</td></tr> }
+    </tbody></table></div>
+  }
+</section>

@@ -1,0 +1,4 @@
+<section class="feature-page"><a routerLink="/loans">← Volver a préstamos</a><h1>Detalle del préstamo</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  @if (loan; as item) { <article class="detail-card"><h2>{{ item.userName }}</h2><p><strong>Libro:</strong> {{ bookTitle(item) }}</p><p><strong>Fecha de préstamo:</strong> {{ item.loanDate | date:'d MMM y' }}</p><p><strong>Fecha de devolución:</strong> {{ item.returnDate ? (item.returnDate | date:'d MMM y') : 'Pendiente' }}</p><p><strong>Estado:</strong> {{ item.returned ? 'Devuelto' : 'Activo' }}</p></article> }
+</section>

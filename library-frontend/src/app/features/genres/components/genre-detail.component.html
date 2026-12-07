@@ -1,0 +1,4 @@
+<section class="feature-page"><a routerLink="/genres">← Volver a géneros</a><h1>Detalle del género</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  @if (genre; as item) { <article class="detail-card"><h2>{{ item.name }}</h2><p><strong>Descripción:</strong> {{ item.description }}</p><p><strong>Autor ID:</strong> {{ relation(item.authorId) }}</p><p><strong>Libro ID:</strong> {{ relation(item.bookId) }}</p><a class="button button-primary" [routerLink]="['/genres', item._id, 'edit']">Editar</a></article> }
+</section>

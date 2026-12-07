@@ -1,0 +1,10 @@
+<section class="feature-page form-page"><a routerLink="/genres">← Volver a géneros</a><h1>{{ id ? 'Editar género' : 'Nuevo género' }}</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  <form class="entity-form" (ngSubmit)="submit()">
+    <label>Nombre<input name="name" [(ngModel)]="form.name" required maxlength="100"></label>
+    <label>Descripción<input name="description" [(ngModel)]="form.description" required maxlength="300"></label>
+    <label>Autor relacionado<select name="authorId" [(ngModel)]="form.authorId" required><option value="" disabled>Selecciona un autor</option>@for (author of authors; track author._id) { <option [value]="author._id">{{ author.name }}</option> }</select></label>
+    <label>Libro relacionado<select name="bookId" [(ngModel)]="form.bookId" required><option value="" disabled>Selecciona un libro</option>@for (book of books; track book._id) { <option [value]="book._id">{{ book.title }}</option> }</select></label>
+    <button class="button button-primary" type="submit" [disabled]="saving || authors.length === 0 || books.length === 0">{{ saving ? 'Guardando...' : 'Guardar' }}</button>
+  </form>
+</section>

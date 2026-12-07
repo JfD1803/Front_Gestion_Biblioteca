@@ -1,0 +1,11 @@
+<section class="feature-page form-page"><a routerLink="/books">← Volver a libros</a><h1>{{ id ? 'Editar libro' : 'Nuevo libro' }}</h1>
+  @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
+  <form class="entity-form" (ngSubmit)="submit()">
+    <label>Título<input name="title" [(ngModel)]="form.title" required maxlength="160"></label>
+    <label>Campo json<input name="json" [(ngModel)]="form.json" required></label>
+    <label>Autor<select name="authorId" [(ngModel)]="form.authorId" required><option value="" disabled>Selecciona un autor</option>@for (author of authors; track author._id) { <option [value]="author._id">{{ author.name }}</option> }</select></label>
+    <label>Año<input name="year" type="number" [(ngModel)]="form.year" min="0" max="3000"></label>
+    <label><input name="available" type="checkbox" [(ngModel)]="form.available"> Disponible para préstamo</label>
+    <button class="button button-primary" type="submit" [disabled]="saving || authors.length === 0">{{ saving ? 'Guardando...' : 'Guardar' }}</button>
+  </form>
+</section>

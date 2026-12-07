@@ -1,0 +1,13 @@
+<section class="feature-page">
+  <header class="feature-heading"><div><p class="eyebrow">CATÁLOGO</p><h1>Autores</h1><p>Consulta y administra autores registrados.</p></div><div class="feature-actions"><button class="button button-secondary" type="button" [disabled]="loading()" (click)="load(true)">Actualizar</button><a class="button button-primary" routerLink="/authors/new">Agregar autor</a></div></header>
+  <label class="search-field">Buscar autor <input type="search" [(ngModel)]="searchTerm" (ngModelChange)="search($event)" placeholder="Nombre del autor"></label>
+  @if (errorMessage(); as errorText) { <p class="alert alert-error" role="alert">{{ errorText }}</p> }
+  @if (loading() && authors().length === 0) { <p class="empty-state">Cargando autores...</p> } @else {
+    @if (loading()) { <p class="loading-note" aria-live="polite">Actualizando autores...</p> }
+    <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Nacionalidad</th><th>Nacimiento</th><th>Acciones</th></tr></thead><tbody>
+      @for (author of authors(); track author._id) {
+        <tr><td>{{ author.name }}</td><td>{{ author.nationality }}</td><td>{{ author.birthYear || '—' }}</td><td class="row-actions"><a [routerLink]="['/authors', author._id]">Detalle</a><a [routerLink]="['/authors', author._id, 'edit']">Editar</a><button class="danger-action" type="button" (click)="remove(author)">Eliminar</button></td></tr>
+      } @empty { <tr><td colspan="4">No hay autores para mostrar.</td></tr> }
+    </tbody></table></div>
+  }
+</section>

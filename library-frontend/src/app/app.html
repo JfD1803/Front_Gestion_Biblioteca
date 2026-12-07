@@ -1,0 +1,55 @@
+<div class="app-shell" (keydown.escape)="closeMenu()">
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="Inicio de Biblioteca" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span><strong>Biblioteca</strong><small>Panel de gestión</small></span>
+    </a>
+
+    <div
+      class="connection-indicator"
+      role="status"
+      aria-live="polite"
+      [class.connection-connected]="connectionStatus().state === 'connected'"
+      [class.connection-error]="connectionStatus().state === 'error'"
+      [class.connection-connecting]="connectionStatus().state === 'connecting'">
+      <span class="connection-dot" [class.is-loading]="connectionStatus().loading" aria-hidden="true"></span>
+      <span class="connection-copy">
+        <strong>{{ connectionStatus().loading ? 'Consultando API...' : connectionStatus().state === 'connected' ? 'API conectada' : connectionStatus().state === 'error' ? 'Conexión con problemas' : 'Esperando conexión' }}</strong>
+        <small>{{ connectionStatus().message }}</small>
+      </span>
+      @if (connectionStatus().state === 'error') {
+        <button class="connection-retry" type="button" [disabled]="connectionStatus().loading" (click)="retryConnection()">Reintentar</button>
+      }
+    </div>
+
+    <div class="header-menu">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="library-dropdown"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="toggleMenu()">
+        <span class="menu-toggle-icon" aria-hidden="true">{{ menuOpen() ? '×' : '☰' }}</span>
+        <span>Menú</span>
+      </button>
+
+      @if (menuOpen()) {
+        <nav id="library-dropdown" class="dropdown-menu" aria-label="Módulos de biblioteca">
+          <a routerLink="/authors" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Autores</a>
+          <a routerLink="/books" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Libros</a>
+          <a routerLink="/genres" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Géneros</a>
+          <a routerLink="/loans" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Préstamos</a>
+        </nav>
+      }
+    </div>
+  </header>
+
+  @if (connectionStatus().slow) {
+    <p class="slow-banner" role="status">{{ connectionStatus().message }}</p>
+  }
+
+  <main class="main-panel">
+    <router-outlet />
+  </main>
+</div>
