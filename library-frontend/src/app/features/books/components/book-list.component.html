@@ -7,7 +7,7 @@
   @if (errorMessage(); as errorText) { <p class="alert alert-error" role="alert">{{ errorText }}</p> }
   @if (loading() && books().length === 0) { <p class="empty-state">Cargando libros...</p> } @else {
     @if (loading()) { <p class="loading-note" aria-live="polite">Actualizando libros...</p> }
-    <div class="table-wrap"><table><thead><tr><th>Título</th><th>Campo json</th><th>Autor</th><th>Año</th><th>Disponibilidad</th><th>Acciones</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Título</th><th>Descripción</th><th>Autor</th><th>Año</th><th>Disponibilidad</th><th>Acciones</th></tr></thead><tbody>
       @for (book of books(); track book._id) {
         <tr><td>{{ book.title }}</td><td>{{ book.json }}</td><td>{{ authorId(book) }}</td><td>{{ book.year || '—' }}</td><td><span class="badge" [class.badge-green]="book.available" [class.badge-amber]="!book.available">{{ book.available ? 'Disponible' : 'Prestado' }}</span></td><td class="row-actions"><a [routerLink]="['/books', book._id]">Detalle</a><a [routerLink]="['/books', book._id, 'edit']">Editar</a><button class="danger-action" type="button" (click)="remove(book)">Eliminar</button></td></tr>
       } @empty { <tr><td colspan="6">No hay libros para mostrar.</td></tr> }

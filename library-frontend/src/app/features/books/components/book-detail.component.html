@@ -1,4 +1,4 @@
 <section class="feature-page"><a routerLink="/books">← Volver a libros</a><h1>Detalle del libro</h1>
   @if (errorMessage) { <p class="alert alert-error" role="alert">{{ errorMessage }}</p> }
-  @if (book; as item) { <article class="detail-card"><h2>{{ item.title }}</h2><p><strong>Campo json:</strong> {{ item.json }}</p><p><strong>Año:</strong> {{ item.year || 'No registrado' }}</p><p><strong>Disponibilidad:</strong> {{ item.available ? 'Disponible' : 'Prestado' }}</p><a class="button button-primary" [routerLink]="['/books', item._id, 'edit']">Editar</a></article> }
+  @if (book; as item) { <article class="detail-card"><h2>{{ item.title }}</h2><p><strong>Descripción:</strong> {{ item.json }}</p><p><strong>Año:</strong> {{ item.year || 'No registrado' }}</p><p><strong>Disponibilidad:</strong> {{ item.available ? 'Disponible' : 'Prestado' }}</p><a class="button button-primary" [routerLink]="['/books', item._id, 'edit']">Editar</a></article> }
 </section>

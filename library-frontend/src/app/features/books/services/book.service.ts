@@ -50,7 +50,7 @@ export class BookService {
     );
   }
   save(input: BookInput, id?: string): Observable<Book> {
-    if (!input.title.trim() || !input.json.trim() || !input.authorId) return throwError(() => new Error('Título, campo json y autor son obligatorios.'));
+    if (!input.title.trim() || !input.json.trim() || !input.authorId) return throwError(() => new Error('Título, descripción y autor son obligatorios.'));
     const request = id ? this.repository.update(id, input) : this.repository.create(input);
     return this.connection.track(request).pipe(map(itemData), tap((book) => this.upsert(book)));
   }
